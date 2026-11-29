@@ -2,7 +2,7 @@
 Contributors: timonf
 Tags: prometheus, metrics, monitoring, observability, performance, mcp
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.2
 Stable tag: 1.5.2
 Requires PHP: 7.4
 License: MIT
