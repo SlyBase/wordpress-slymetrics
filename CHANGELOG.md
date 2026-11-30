@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.3]
+### Changes
+- Compatibility: verified against WordPress 7.2 (Abilities API graceful no-op, no code changes required); readme `Tested up to` bumped to 7.2.
+
 ## [1.5.2]
 ### Fixes
 - Core update status (`update_available` in the `wordpress_version` metric and in the MCP `metrics/get-site-health` ability) is now detected on front-end requests too. It was always `0`/`false` because `get_core_updates()` only exists in wp-admin; the `update_core` transient is now read directly.
