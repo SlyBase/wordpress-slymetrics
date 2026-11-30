@@ -103,6 +103,17 @@ jobs:
           echo "https://github.com/${{ github.repository }}/releases/tag/v${{ steps.version.outputs.version }}"
           unzip -l "slymetrics-${{ steps.version.outputs.version }}.zip"
 
+      - name: Trigger SVN Deploy
+        if: steps.check-release.outputs.exists == 'false' && steps.version.outputs.prerelease == 'false'
+        run: |
+          gh workflow run deploy-wordpress-org.yml \
+            --repo "${{ github.repository }}" \
+            --field dry_run=false \
+            --field version="${{ steps.version.outputs.version }}"
+          echo "SVN deploy workflow triggered for v${{ steps.version.outputs.version }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Skip Release (Already Exists)
         if: steps.check-release.outputs.exists == 'true'
         run: |
